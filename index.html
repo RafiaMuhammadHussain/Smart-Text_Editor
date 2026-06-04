@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Text Editor</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&family=Poppins:wght@300;400;500;600&family=Roboto+Slab:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="container">
+        <div id="main-heads">
+            <h1>Smart Text Editor</h1>
+            <h4>By Rafia Muhammad Hussain</h4>
+        </div>
+
+        <div id="toolbar">
+            <div id="formatting-tools">
+
+                <button onclick="bold()" id="bold" class="btns">B</button>
+                <button onclick="italic()" id="italic" class="btns">I</button>
+                <div id="underline-group">
+                    <button onclick="underline()" id="underline" class="btns">
+                        U
+                    </button>
+                    <select id="underlineStyle" onchange="changeUnderlineStyle()">
+
+                        <option value="solid">Solid</option>
+                        <option value="dotted">Dotted</option>
+                        <option value="dashed">Dashed</option>
+                        <option value="double">Double</option>
+
+                    </select>
+                </div>
+            </div>
+
+            <select id="case" onchange="changeCase()">
+                <option value="">Text Case</option>
+                <option value="uppercase">UPPER CASE</option>
+                <option value="lowercase">lower case</option>
+                <option value="capital">Capitalize</option>
+            </select>
+
+            <select id="fonts" onchange="changeFonts()">
+                <option value="">Fonts</option>
+                <option value="josefin-sans">Josefin Sans</option>
+                <option value="space-mono">Space Mono</option>
+                <option value="poppins">Poppins</option>
+                <option value="roboto">Roboto</option>
+                <option value="georgia">Georgia</option>
+                <option value="times new roman">Times New Roman</option>
+                <option value="montserrat">Montserrat</option>
+            </select>
+
+            <select id="size" onchange="changeSize()">
+                <option value="">Font Size</option>
+                <option value="12">12px</option>
+                <option value="16">16px</option>
+                <option value="20">20px</option>
+                <option value="24">24px</option>
+                <option value="32">32px</option>
+            </select>
+
+            <input type="color" id="text-color" oninput="changeColors()">
+
+            <button onclick="clearText()" id="cleared">Clear All</button>
+            <button onclick="reverseText()">Reverse</button>
+            <button onclick="removeSpaces()">Remove Extra Spaces</button>
+            <button onclick="randomSize()">Random Size</button>
+            <button onclick="randomColor()">Random Color</button>
+        </div>
+
+        <textarea id="text" oninput="countChar(); countWords()"></textarea>
+        <p>Characters: <span id="charCount">0</span> &nbsp;|&nbsp; Words: <span id="wordCount">0</span></p>
+
+    </div>
+
+    <script src="./app.js"></script>
+</body>
+
+</html>
